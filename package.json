@@ -1,0 +1,23 @@
+{
+  "name": "maps",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "geotiff": "^3.0.5",
+    "leaflet": "^1.9.4",
+    "shpjs": "^6.2.0"
+  },
+  "devDependencies": {
+    "vite": "^8.2.1"
+  }
+}

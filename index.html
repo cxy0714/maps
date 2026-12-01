@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11242e" />
+    <title>离线地图图集</title>
+  </head>
+  <body>
+    <main class="atlas-shell">
+      <aside class="sidebar">
+        <header class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>离线地图图集</h1>
+            <p>中国与世界</p>
+          </div>
+        </header>
+
+        <nav class="extent-switch" aria-label="地图范围">
+          <button class="extent-button active" type="button" data-extent="china">中国</button>
+          <button class="extent-button" type="button" data-extent="world">世界</button>
+        </nav>
+
+        <label class="search-wrap" for="place-search">
+          <span class="visually-hidden">搜索地点</span>
+          <input id="place-search" type="search" autocomplete="off" placeholder="搜索国家、省份、地市或城市" />
+          <span class="search-icon" aria-hidden="true"></span>
+          <div id="search-results" class="search-results" role="listbox"></div>
+        </label>
+
+        <section class="layer-group" aria-labelledby="base-heading">
+          <h2 id="base-heading">底图</h2>
+          <label><input type="radio" name="basemap" value="relief" checked /> <span>自然地形</span></label>
+          <label><input type="radio" name="basemap" value="plain" /> <span>简洁底图</span></label>
+        </section>
+
+        <section class="layer-group" aria-labelledby="admin-heading">
+          <h2 id="admin-heading">行政区划</h2>
+          <label><input type="checkbox" data-layer="countries" /> <span>世界国家和地区</span></label>
+          <label><input type="checkbox" data-layer="admin1" /> <span>世界一级行政区</span></label>
+          <label><input type="checkbox" data-layer="chinaProvinces" checked /> <span>中国省级行政区</span></label>
+          <label><input type="checkbox" data-layer="chinaPrefectures" checked /> <span>中国下级行政区</span></label>
+        </section>
+
+        <section class="layer-group" aria-labelledby="geo-heading">
+          <h2 id="geo-heading">自然地理</h2>
+          <label><input type="checkbox" data-layer="rivers" checked /> <span>主要河流</span></label>
+          <label><input type="checkbox" data-layer="lakes" checked /> <span>湖泊与内海</span></label>
+          <label><input type="checkbox" data-layer="marine" /> <span>海洋与海域名称</span></label>
+          <label><input type="checkbox" data-layer="cities" /> <span>重要聚居地</span></label>
+        </section>
+
+        <section class="layer-group" aria-labelledby="climate-heading">
+          <h2 id="climate-heading">气候与环境</h2>
+          <label><input type="checkbox" data-layer="temperature" /> <span>年均温</span></label>
+          <label><input type="checkbox" data-layer="precipitation" /> <span>年降水</span></label>
+          <p class="layer-note">WorldClim 2.1，10 弧分基准气候数据</p>
+        </section>
+
+        <footer>
+          <button id="home-button" class="icon-button" type="button" title="回到当前范围">⌂</button>
+          <button id="info-button" class="icon-button" type="button" title="查看数据说明">i</button>
+          <span id="status" class="status">准备本地图层...</span>
+        </footer>
+      </aside>
+
+      <section class="map-panel" aria-label="交互地图">
+        <div id="map"></div>
+        <div id="map-title" class="map-title">中国 · 自然地理与行政区划</div>
+        <div id="climate-legend" class="climate-legend hidden" aria-live="polite">
+          <strong></strong><span class="gradient"></span><div><span class="legend-min"></span><span class="legend-max"></span></div>
+        </div>
+        <aside id="feature-card" class="feature-card hidden" aria-live="polite">
+          <button id="close-feature" type="button" class="close-button" title="关闭">×</button>
+          <p class="eyebrow" id="feature-type"></p>
+          <h2 id="feature-name"></h2>
+          <p id="feature-english" class="feature-english"></p>
+          <dl id="feature-details"></dl>
+        </aside>
+        <aside id="source-card" class="source-card hidden">
+          <button id="close-source" type="button" class="close-button" title="关闭">×</button>
+          <h2>本地图集说明</h2>
+          <p>所有当前图层都从此文件夹的本地数据读取，不使用在线瓦片。启动本地服务器后，断开网络也可以浏览。</p>
+          <dl>
+            <dt>行政区划、河流、湖泊、城市</dt><dd>Natural Earth 1:10M，公共领域。</dd>
+            <dt>中国省级、下级行政区</dt><dd>DataV 中国行政区划边界，含中文名称与行政区划代码。</dd>
+            <dt>自然地形底图</dt><dd>Natural Earth II 50M Shaded Relief，公共领域。</dd>
+            <dt>气候栅格</dt><dd>WorldClim 2.1，10 弧分。包括年均温与年降水基准气候值。</dd>
+            <dt>河流、湖泊与海域</dt><dd>Natural Earth 1:10M，使用其中文地名字段；标签按缩放级别显示。</dd>
+            <dt>街道级中国地图</dt><dd>可选下载：Geofabrik 的 china-latest.osm.pbf，约 1.58 GB，适合 QGIS 或专业离线 OSM 软件。</dd>
+          </dl>
+          <p class="small-note">边界、地名和行政区划呈现仅用于地图浏览；不同数据源的覆盖和表述可能不同。</p>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+:root { font-family: "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif; color: #1b292c; background: #dce7e6; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; overflow: hidden; }
+button, input { font: inherit; }
+.atlas-shell { display: grid; grid-template-columns: 292px minmax(0, 1fr); height: 100vh; }
+.sidebar { position: relative; z-index: 20; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; padding: 22px 18px 16px; background: #f6f5f0; border-right: 1px solid #ccd4d1; box-shadow: 2px 0 12px #24323b16; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-mark { width: 25px; height: 25px; background: conic-gradient(from 20deg, #b94837 0 25%, #d8a249 25% 50%, #3f8996 50% 75%, #4e7463 75%); display: block; transform: rotate(45deg); }
+h1, h2, p { margin: 0; }
+.brand h1 { font-family: Georgia, "Noto Serif SC", serif; font-size: 20px; font-weight: 600; line-height: 1.05; }
+.brand p { color: #6a7775; font-size: 12px; margin-top: 3px; }
+.extent-switch { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #cbd3cf; padding: 3px; background: #e7ebe7; }
+.extent-button { border: 0; border-radius: 2px; padding: 8px 5px; color: #4b5b58; background: transparent; cursor: pointer; }
+.extent-button.active { background: #1f5255; color: #fff; }
+.search-wrap { position: relative; display: block; }
+.search-wrap input { width: 100%; height: 38px; padding: 0 30px 0 10px; border: 1px solid #c7d0cc; border-radius: 3px; color: #263634; outline-color: #347682; background: #fffdf7; }
+.search-icon { position: absolute; right: 11px; top: 10px; width: 13px; height: 13px; border: 2px solid #607572; border-radius: 50%; pointer-events: none; }
+.search-icon::after { content: ''; position: absolute; width: 6px; height: 2px; right: -5px; bottom: -3px; background: #607572; transform: rotate(45deg); }
+.search-results { position: absolute; top: 42px; left: 0; right: 0; max-height: 272px; overflow: auto; background: #fffdf7; border: 1px solid #c7d0cc; box-shadow: 0 7px 15px #33424026; }
+.search-results:empty { display: none; }
+.search-results button { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 0; border-bottom: 1px solid #e7e6df; background: transparent; text-align: left; cursor: pointer; }
+.search-results button:hover { background: #e4efec; }
+.search-results strong { font-size: 13px; font-weight: 600; }
+.search-results span, .search-results p { color: #71807c; font-size: 11px; }
+.search-results p { padding: 10px; }
+.layer-group { border-top: 1px solid #d8ddd8; padding-top: 13px; }
+.layer-group h2 { margin-bottom: 8px; color: #687773; font-size: 11px; font-weight: 700; }
+.layer-group label { display: flex; align-items: center; gap: 8px; padding: 5px 1px; color: #2c3e3b; font-size: 13px; cursor: pointer; }
+.layer-group input { accent-color: #216b70; }
+.layer-note { margin: 4px 0 0; color: #78837e; font-size: 10px; line-height: 1.45; }
+.sidebar footer { display: flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 10px; border-top: 1px solid #d8ddd8; }
+.icon-button { width: 27px; height: 27px; border: 1px solid #bdc9c4; border-radius: 3px; color: #365653; background: #fffdf7; cursor: pointer; font-weight: 700; }
+.icon-button:hover { background: #dcece8; }
+.status { margin-left: 3px; color: #71807c; font-size: 10px; line-height: 1.3; }
+.map-panel { position: relative; min-width: 0; }
+#map { width: 100%; height: 100%; background: #b7d4db; }
+.map-label { background: transparent; border: 0; white-space: nowrap; pointer-events: none; }
+.map-label span { display: inline-block; transform: translate(-50%, -50%); padding: 1px 3px; color: #263936; background: #fffdf7c7; border-radius: 2px; text-shadow: 0 1px #fffdf7, 1px 0 #fffdf7; font-size: 11px; line-height: 1.2; }
+.map-label-countries span { color: #493a28; font-family: Georgia, "Noto Serif SC", serif; font-size: 12px; font-weight: 700; }
+.map-label-admin1 span { color: #65543d; font-size: 10px; }
+.map-label-chinaProvinces span { color: #8d352b; font-size: 13px; font-weight: 700; }
+.map-label-chinaPrefectures span { color: #824b43; font-size: 9px; }
+.map-label-cities span { color: #342b24; font-size: 10px; }
+.map-label-rivers span { color: #1e7187; font-family: Georgia, "Noto Serif SC", serif; font-size: 10px; font-style: italic; }
+.map-label-lakes span, .map-label-marine span { color: #286a82; font-family: Georgia, "Noto Serif SC", serif; font-size: 10px; font-style: italic; }
+.map-label-marine span { color: #477e91; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+.map-title { position: absolute; z-index: 500; top: 18px; left: 18px; padding: 7px 10px; border: 1px solid #dbe2db; border-radius: 3px; color: #344945; background: #fffdf7e8; box-shadow: 0 2px 7px #273d3d22; font-size: 13px; }
+.climate-legend { position: absolute; z-index: 500; left: 18px; bottom: 18px; width: 170px; padding: 9px 10px 8px; border: 1px solid #dbe2db; border-radius: 3px; color: #334844; background: #fffdf7e8; box-shadow: 0 2px 7px #273d3d22; font-size: 11px; }
+.climate-legend strong { display: block; margin-bottom: 6px; font-size: 12px; }
+.climate-legend .gradient { display: block; height: 9px; border: 1px solid #81908c; }
+.climate-legend div { display: flex; justify-content: space-between; margin-top: 3px; color: #576864; }
+.feature-card, .source-card { position: absolute; z-index: 600; top: 18px; right: 18px; width: min(326px, calc(100% - 36px)); padding: 20px; border: 1px solid #d0d9d2; border-radius: 4px; background: #fffdf7f5; box-shadow: 0 7px 24px #1e3c3e32; }
+.feature-card .eyebrow { margin-bottom: 5px; color: #9a6140; font-size: 11px; font-weight: 700; }
+.feature-card h2, .source-card h2 { margin: 0 23px 14px 0; font-family: Georgia, "Noto Serif SC", serif; font-size: 21px; font-weight: 600; }
+.feature-english { margin: -8px 0 14px; color: #687772; font-family: Georgia, serif; font-size: 13px; }
+.feature-card dl, .source-card dl { display: grid; grid-template-columns: minmax(72px, auto) 1fr; gap: 7px 12px; margin: 0; font-size: 12px; line-height: 1.45; }
+.feature-card dt, .source-card dt { color: #687772; }
+.feature-card dd, .source-card dd { margin: 0; color: #263937; overflow-wrap: anywhere; }
+.source-card p { margin: 0 0 14px; color: #4d5d59; font-size: 12px; line-height: 1.55; }
+.source-card .small-note { margin-top: 15px; margin-bottom: 0; color: #78827e; font-size: 10px; }
+.close-button { position: absolute; top: 8px; right: 10px; width: 26px; height: 26px; border: 0; color: #697673; background: transparent; cursor: pointer; font-size: 23px; line-height: 20px; }
+.close-button:hover { color: #263e3b; }
+.hidden { display: none; }
+.leaflet-control-zoom { border: 1px solid #bdcdc9 !important; border-radius: 3px !important; box-shadow: 0 2px 7px #273d3d22 !important; }
+.leaflet-control-zoom a { color: #315b59 !important; background: #fffdf7 !important; }
+.leaflet-control-zoom a:hover { background: #e3efea !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+@media (max-width: 720px) { .atlas-shell { grid-template-columns: 1fr; grid-template-rows: 290px minmax(0, 1fr); } .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 13px; overflow: visible; } .brand, .search-wrap { grid-column: 1 / -1; } .sidebar footer { display: none; } .layer-group { padding-top: 8px; } .layer-group h2 { margin-bottom: 3px; } .layer-group label { padding: 2px 1px; font-size: 11px; } .map-title { top: 12px; left: 12px; font-size: 12px; } .climate-legend { left: 12px; bottom: 12px; } .feature-card, .source-card { top: 52px; right: 12px; width: calc(100% - 24px); max-height: calc(100% - 64px); overflow: auto; } }

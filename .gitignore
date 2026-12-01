@@ -1,0 +1,12 @@
+/node_modules/
+/dist/
+/agent.md
+/public/data/*
+!/public/data/relief-strips/
+!/public/data/relief-strips/relief-*.jpg
+!/public/data/world-admin1.zip
+!/public/data/world-cities.zip
+!/public/data/world-countries.zip
+!/public/data/world-lakes.zip
+!/public/data/world-marine.zip
+!/public/data/world-rivers.zip
